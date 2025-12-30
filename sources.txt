@@ -1,0 +1,43 @@
+Sources and Acknowledgements
+
+- This website informed my html input methods: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input (16 May 2025)
+
+- This website assisted with implementing a delete mechanism behind my delete button: https://www.w3schools.com/howto/howto_css_delete_modal.asp (21 May 2025)
+
+- This website helped me with Flask app.config: https://www.geeksforgeeks.org/flask-app-configuation/ (20 May 2025)
+
+- This post helped me understand some of Flask's app.config's features: https://www.reddit.com/r/flask/comments/ogsyw4/appconfigdebug_true_question/ (20 May 2025)
+
+- I used PIC16A web development class notes to implement cookies (21 May 2025)
+
+- ChatGPT-plus (25 May 2025) Integrate all_cars.json data into my search mechanism 25 May 2025
+
+- This website helped me add images into my search results: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Images_media_forms (25 May 2025)
+
+- This website helped me understand how to use Werkzeug to securely support user-uploaded images: https://testdriven.io/blog/what-is-werkzeug/ (25 May 2025)
+
+- This website helped me understand which themed colors to pick: https://www.w3schools.com/css/css_colors.asp (25 May 2025)
+
+- ChatGPT-plus (31 May 2025) suggested RegEx code to "cut the characters after .jpg for every photo_url"
+
+- This website helped me understand how to implement pagination: https://stackoverflow.com/questions/31482739/how-to-get-my-prev-and-next-button-work-on-pagination (01 Jun 2025)
+
+- This website inspired a next/previous mechanism for pagination: https://www.geeksforgeeks.org/css/primer-css-previous-next-pagination/ (01 Jun 2025)
+
+- This website helped in creating pagination and grid view for displaying clean results: https://developer.mozilla.org/en-US/docs/Web/CSS/Layout_cookbook/Pagination (01 Jun 2025)
+
+- This website assisted with creating a dropdown menu for year filtering: https://www.w3schools.com/css/css_dropdowns.asp (01 Jun 2025)
+
+- This website helped me with styling of my page to make it on theme: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Backgrounds_and_borders (07 Jun 2025)
+
+- ChatGPT-plus (07 Jun 2025) helped me to create a “glowing” effect for the title words as well as selecting "fiery" fonts
+
+- This website helped me create a button that matched my theme: https://getcssscan.com/css-buttons-examples (07 Jun 2025)
+
+- This website helped with creating cards to display cars in /garage: https://www.w3schools.com/howto/howto_css_cards.asp (07 Jun 2025)
+
+- ChatGPT-plus (08 Jun 2025) suggested placing app.py routes into ultil.py files for "modularization into clear, reusable functions and classes"
+
+- ChatGPT-plus (09 Jun 2025) helped to create top-of-file comments to "succintly summarize each file's functions"
+
+- ChatGPT-plus (09 Jun 2025) helped to implement Javascript functionality to "keep comment form hidden unless summoned"
