@@ -1,0 +1,22 @@
+<!--Home page of Hot Wheels Garage.
+Greets user and provides buttons to add a new Hot Wheel or search for one to add.-->
+
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="centered">
+    <h1>Welcome to your <span class="hot-wheels">Hot Wheels</span> Garage!</h1>
+    <h2>Let's get some heat on the streets . . . </h2>
+    <!-- Button to navigate to Add Car page. -->
+    <a href = "/add">
+        <button type = "button">🔥Add a New Hot Wheel Manually🔥</button>
+    </a>
+    <hr style="width: 50%; border: 1px solid #ff4e00;">
+    <!-- Button to navigate to Search page. -->
+    <a href = "/search">
+        <button type = "button">🔥Search for a New Hot Wheel to Add🔥</button>
+    </a>
+</div>
+
+{% endblock %}

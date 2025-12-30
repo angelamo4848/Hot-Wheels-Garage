@@ -1,0 +1,95 @@
+<!--Search page for browsing and adding Hot Wheels to the garage using text 
+query and year filtering. Displays search results in a paginated grid with 
+"Add to Garage" form per car.-->
+
+{% extends "layout.html" %}
+
+{% block body %}
+
+    <h1>Search Results for "{{ query }}"</h1>
+
+    <main>
+        <!-- Search form: text input for query and dropdown for year filter. 
+        Submits GET request to /search. -->
+      <form method="GET" action="/search">
+        <label for="search">Search make:</label>
+        <input type="text" name="q" placeholder = "e.g. Mustang" 
+            value="{{ request.args.get('q', '') }}">
+        <hr>
+        <label for="year">Filter by Year:</label>
+        <select name="year">
+            <option value="">-- All Years --</option>
+            {% for year in range(2010, 2021) %}
+                <option value="{{ year }}" {% if request.args.get('year') == year|string %}
+                    selected{% endif %}>{{ year }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="submit" value="Search">
+      </form>
+    </main>
+
+    <!-- Display error message if no query and no year filter are entered. -->
+    {% if error %}
+        <p style = "color:red;">{{ error }}</p>
+    {% endif %}
+
+    <!-- Display search results as 3-column grid of car cards, if matching cars are found. -->
+    {% if cars %}
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+            {% for car in cars %}
+                <!-- Each car card displays model, series, year, toy number, collection number, 
+                series number, and image. Includes a form to add the car to the user's garage 
+                with an optional personal comment.-->
+                <div class="card">
+                    <h2>{{ car.model | join(" ")}}</h2>
+                    <p><strong>Series:</strong> {{ car.series | join(" ") }}</p>
+                    <p><strong>Year:</strong> {{ car.year }}</p> 
+                    <p><strong>Toy Number:</strong> {{ car.toy_num | join(" ") }}</p>
+                    <p><strong>Collection Number:</strong> {{ car.col_num | join(" ")}}</p>
+                    <p><strong>Series Number:</strong> {{ car.series_num | join(" ")}}</p>
+                    <img src="{{ car.photo_url }}" alt="{{ car.model | join(' ') }}" width="300" 
+                        loading="lazy">
+                    <form method="POST" action="/add">
+                        <input type="hidden" name="carModel" value= "{{ car.model | join(' ') }}">
+                        <input type="hidden" name="carMake" value="{{ car.series | join(' ') }}">
+                        <input type="hidden" name="carYear" value="{{ car.year }}">
+                        <input type="hidden" name="carPhoto" value="{{ car.photo_url }}">
+                        <label for="userComment">Add a comment:</label>
+                        <textarea name="userComment" id="userComment" rows="3" cols="30" 
+                            placeholder="Write your Hot Wheel Hot Take here..."></textarea>
+                        <button type="submit" onclick= "return confirm('Add this Hot Wheel to your garage?');">
+                        🔥Add to Garage🔥
+                        </button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No cars found matching your search.</p>
+    {% endif %}
+
+    <!-- Pagination controls: allow navigating through multiple pages of 
+    search results so each page is not cluttered. -->
+    {% if total_pages > 1 %}
+        <div class="pagination">
+            {% if page > 1 %}
+                <a href="?q={{ query }}&year={{ request.args.get('year', '') }}&page={{ page - 1 }}" 
+                    class="prev-next">⬅️ Prev</a>
+            {% endif %}
+
+
+            {% for p in range(1, total_pages + 1) %}
+                <a href="?q={{ query }}&year={{ request.args.get('year', '') }}&page={{ p }}"
+               class="{% if p == page %}active{% endif %}">🏁 {{ p }} 🏁</a>
+            {% endfor %}
+
+            {% if page < total_pages %}
+                <a href="?q={{ query }}&year={{ request.args.get('year', '') }}&page={{ page + 1 }}"
+                    class="prev-next">Next ➡️</a>
+            {% endif %}
+
+        </div>
+    {% endif %}
+
+{% endblock %}

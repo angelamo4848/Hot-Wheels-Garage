@@ -1,0 +1,36 @@
+<!--Page for manually adding a new car to the garage.
+Includes a form for entering model, make, year, a personal comment, and uploading a photo.
+Form submits a POST request to /add.-->
+
+{% extends "layout.html" %}
+
+{% block body %}
+
+    <header>
+      <h1>Expanding the Garage</h1>
+    </header>
+
+    <main>
+      <form method="POST" action="/add"
+      enctype="multipart/form-data">
+        <label for = "name">Enter Hot Wheel model:</label>
+        <input type="text" placeholder = "e.g. Tiger 100" name="carModel">
+        <hr>
+        <label for = "name">Enter Hot Wheel make:</label>
+        <input type="text" placeholder = "e.g. Triumph" name="carMake">
+        <hr>
+        <label for = "name">Enter Hot Wheel year:</label>
+        <input type="text" placeholder = "e.g. 1986" name="carYear">
+        <hr>
+        <label for="userComment">Add a comment:</label>
+        <textarea name="userComment" id="userComment" rows="3" 
+          cols="30" placeholder="Write your comment here..."></textarea>
+        <hr>
+        <label for="carPhoto">Upload Photo:</label>
+        <input type="file" name="carPhoto" accept="image/*">
+        <hr>
+        <input type="submit" value="Add Car">
+      </form>
+    </main>
+
+{% endblock %}

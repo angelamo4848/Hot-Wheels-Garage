@@ -1,0 +1,75 @@
+<!--Displays the user's current garage.
+Shows car details, comments, image, and allows editing or deleting of cars.-->
+
+{% extends "layout.html" %}
+
+{% block body %}
+
+    <div class="centered">
+        <h1>Your Hot Wheels Garage</h1>
+        <h2>PROCEED WITH CAUTION! Heat lies ahead . . .</h2>
+    </div>
+
+<!-- Display user's garage as a 3-column grid of car cards, if cars exist. -->
+    {% if cars %}
+        <div style="max-width: 1200px; margin: auto;">
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                <!-- Each car card displays model, make, year, comment (if applicable), 
+                image, and buttons to edit the comment or delete car. -->
+                {% for car in cars %}
+                    <div class="card">
+                        <h3><strong>Model: </strong>{{ car.model }}</h3>
+                        <p><strong>Make: </strong>{{ car.make }}</p>
+                        <p><strong>Year: </strong>{{ car.year }}</p>
+
+                        {% if car.comment %}
+                            <p class="car-comment"><strong>Comment:</strong> {{ car.comment }}</p>
+                        {% endif %}
+
+                        <!-- Hidden edit comment form for each car. Shown/hidden using 
+                        toggleEditForm() JavaScript function. -->
+                        <button type="button" onclick="toggleEditForm({{ loop.index0 }})">
+                            Edit Comment</button>
+
+                        <form method="POST" action="/edit_comment/{{ loop.index0 }}" 
+                            class="edit-comment-form" id="edit-form-{{ loop.index0 }}" style="display: none;">
+                            <label for="newComment">Update comment:</label>
+                            <input type="text" name="newComment" value="{{ car.comment }}" 
+                                placeholder="Enter new comment">
+                            <button type="submit">Update Comment</button>
+                        </form>
+
+                        <img src="{{ car.photo_url }}" alt="{{ car.model | join('') }}" width="300" loading="lazy">
+                        <form method = "POST" action = "/delete/{{ loop.index0 }}">
+                            <button type = "submit" onclick = "return confirm('Are you sure you want to remove this car?');">Remove this car</button>
+                        </form>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% else %}
+        <p><strong>No cars yet. Go add some heat!🔥</p>
+    {% endif %}
+
+    <!-- Buttons to add another Hot Wheel manually or search for a new one. -->
+    <a href="/add">
+        <button type="button">🔥Add Another Hot Wheel Manually🔥</button>
+    </a>
+    <hr>
+    <a href = "/search">
+        <button type = "button">🔥Search for a New Hot Wheel to Add🔥</button>
+    </a>
+
+<!--Javascript function to hide the comment form unless summoned. -->
+    <script>
+        function toggleEditForm(index) {
+            var form = document.getElementById('edit-form-' + index);
+            if (form.style.display === "none") {
+                form.style.display = "block";
+            } else {
+                form.style.display = "none";
+            }
+        }
+</script>
+
+{% endblock %}
